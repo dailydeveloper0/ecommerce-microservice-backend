@@ -1,0 +1,16 @@
+{
+  "name": "user-service",
+  "version": "1.0.0",
+  "description": "Microservice for handling user specific action like, authentication and authorization",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "microservice",
+    "nodejs",
+    "ecommerce"
+  ],
+  "author": "dailydeveloper",
+  "license": "ISC"
+}
