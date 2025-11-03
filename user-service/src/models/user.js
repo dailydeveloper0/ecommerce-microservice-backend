@@ -1,6 +1,8 @@
 const { DataTypes, Model } = require("sequelize");
 const sequelize = require("../configs/mysql_db");
 
+const bcrypt = require("bcrypt");
+
 class User extends Model {}
 
 User.init(
@@ -42,7 +44,23 @@ User.init(
     timestamps: true,
     createdAt: "created_at",
     updatedAt: "updated_at",
+    hooks: {
+      beforeCreate: async (user) => {
+        if (user.password_hash) {
+          user.password_hash = await bcrypt.hash(user.password_hash, 12);
+        }
+      },
+      beforeUpdate: async (user) => {
+        if (user.changed("password_hash")) {
+          user.password_hash = await bcrypt.hash(user.password_hash, 12);
+        }
+      },
+    },
   }
 );
+
+User.prototype.validatePassword = async function (password) {
+  return await bcrypt.compare(password, this.password_hash);
+};
 
 module.exports = User;
